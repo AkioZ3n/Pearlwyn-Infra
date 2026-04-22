@@ -13,9 +13,9 @@ export default function Equipment() {
 
   const equipmentList = [
     {
-      id: "BB-10W",
-      name: "BharatBenz 10 Wheel",
-      image: "/images/tipper-truck.png",
+      id: "10W-TIPPER",
+      name: "10 Wheels Tipper",
+      image: "/images/10 Wheels Tipper.jpeg",
       specs: [
         { label: "Payload", value: "25 Tons" },
         { label: "Engine", value: "Diesel" },
@@ -24,9 +24,9 @@ export default function Equipment() {
       highlight: true,
     },
     {
-      id: "BB-12W",
-      name: "BharatBenz 12 Wheel",
-      image: "/images/small-tipper.png",
+      id: "12W-TIPPER",
+      name: "12 Wheels Tipper",
+      image: "/images/12 Wheels Tipper.jpeg",
       specs: [
         { label: "Payload", value: "35 Tons" },
         { label: "Wheelbase", value: "Heavy Duty" },
@@ -38,9 +38,9 @@ export default function Equipment() {
 
   const excavators = [
     {
-      name: "Kobelco 320",
+      name: "Kobelco 380",
       series: "Master Series",
-      image: "/images/excavator-kobelco.png",
+      image: "/images/Kobelco 380.jpeg",
       description: "Workhorse for mass excavation and heavy duty prep.",
       specs: [
         { label: "Weight", value: "32,000 KG" },
@@ -51,7 +51,7 @@ export default function Equipment() {
     {
       name: "Kobelco 35 Mini",
       series: "Utility Series",
-      image: "/images/mini-excavator.png",
+      image: "/images/Kobelco 35.png",
       description: "Unmatched performance for confined space operations.",
       specs: [
         { label: "Weight", value: "3,500 KG" },
@@ -189,16 +189,16 @@ export default function Equipment() {
             <div className="w-full md:w-2/3 md:order-1">
               <div className="group relative overflow-hidden aspect-[4/3] md:aspect-video">
                 <img
-                  alt="Standard Lorry Truck"
+                  alt="6 Wheels Tipper Lorry"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                  src="/images/small-tipper.png"
+                  src="/images/6 Wheels Lorry.jpeg"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 p-6 md:p-10">
-                  <h3 className="text-white font-headline font-bold text-xl md:text-2xl mb-3">Standard Lorry Trucks</h3>
+                  <h3 className="text-white font-headline font-bold text-xl md:text-2xl mb-3">6 Wheels Tipper Lorry</h3>
                   <div className="flex flex-wrap gap-2">
                     <span className="bg-white/15 backdrop-blur-sm text-white px-3 py-1 text-[10px] font-semibold uppercase tracking-widest border border-white/20">Logistics</span>
                     <span className="bg-white/15 backdrop-blur-sm text-white px-3 py-1 text-[10px] font-semibold uppercase tracking-widest border border-white/20">Material Transport</span>

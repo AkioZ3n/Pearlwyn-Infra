@@ -16,6 +16,7 @@ export default function Materials() {
       title: "M-Sand & P-Sand",
       description: "High-quality manufactured sand for concrete and plastering works, ensuring superior strength and finish.",
       icon: <Droplets className="text-secondary" size={28} />,
+      image: "/images/m-sand.png",
       features: ["Washed & Sifted", "Zero Impurities", "Optimal Gradation"],
       specs: "Manufactured using advanced VSI crushers. Conforms to IS 383:2016 Zone II grading. Ideal for high-grade concrete (M30 and above) and fine plastering.",
     },
@@ -23,6 +24,7 @@ export default function Materials() {
       title: "Aggregates (20mm, 40mm)",
       description: "Crushed stone aggregates sourced from premium quarries, ideal for high-strength concrete mixes.",
       icon: <Mountain className="text-secondary" size={28} />,
+      image: "/images/aggregates.png",
       features: ["Cubical Shape", "High Compressive Strength", "Clean Surface"],
       specs: "Machine-crushed, cubical aggregates ensuring better interlocking and higher compressive strength. Free from flaky and elongated particles.",
     },
@@ -30,6 +32,7 @@ export default function Materials() {
       title: "Gravel & Soil",
       description: "Premium filling materials including red soil and gravel for landscaping and foundation filling.",
       icon: <Layers className="text-secondary" size={28} />,
+      image: "/images/gravel-soil.png",
       features: ["Rich Nutrient Content", "Excellent Compaction", "Sourced Locally"],
       specs: "Screened red soil suitable for agricultural and landscaping use. High-density gravel for robust foundation backfilling and road sub-bases.",
     },
@@ -68,46 +71,59 @@ export default function Materials() {
                 viewport={{ once: true, margin: "-80px" }}
                 whileHover={{ y: -4 }}
                 transition={{ delay: index * 0.08, duration: 0.4 }}
-                className="group bg-white border border-outline-variant/40 hover:border-secondary/30 hover:shadow-lg transition-all duration-300 p-7 md:p-8 flex flex-col"
+                className="group bg-white border border-outline-variant/40 hover:border-secondary/30 hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col"
               >
-                <div className="mb-6 w-12 h-12 bg-surface flex items-center justify-center group-hover:bg-secondary/10 transition-colors duration-300">
-                  {item.icon}
+                <div className="h-48 md:h-56 overflow-hidden relative">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    onError={(e) => {
+                      // Fallback if image doesn't exist yet
+                      e.currentTarget.src = "/images/materials-delivery.png";
+                    }}
+                  />
+                  <div className="absolute top-4 left-4 w-12 h-12 bg-white/90 backdrop-blur flex items-center justify-center text-secondary shadow-sm">
+                    {item.icon}
+                  </div>
                 </div>
-                <h3 className="font-headline font-bold text-xl text-primary mb-3">{item.title}</h3>
-                <p className="text-on-surface-variant text-sm leading-relaxed mb-6 flex-grow">{item.description}</p>
-                <ul className="space-y-3 mb-6">
-                  {item.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2.5 text-sm font-medium text-primary">
-                      <CheckCircle2 size={15} className="text-secondary shrink-0" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-7 md:p-8 flex flex-col flex-grow">
+                  <h3 className="font-headline font-bold text-xl text-primary mb-3">{item.title}</h3>
+                  <p className="text-on-surface-variant text-sm leading-relaxed mb-6 flex-grow">{item.description}</p>
+                  <ul className="space-y-3 mb-6">
+                    {item.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2.5 text-sm font-medium text-primary">
+                        <CheckCircle2 size={15} className="text-secondary shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <AnimatePresence>
-                  {expandedItem === item.title && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pt-4 pb-5 border-t border-outline-variant/20">
-                        <span className="block text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant/60 mb-2">Technical Specs</span>
-                        <p className="text-sm text-on-surface-variant leading-relaxed">{item.specs}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  <AnimatePresence>
+                    {expandedItem === item.title && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-4 pb-5 border-t border-outline-variant/20">
+                          <span className="block text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant/60 mb-2">Technical Specs</span>
+                          <p className="text-sm text-on-surface-variant leading-relaxed">{item.specs}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
-                <button
-                  onClick={() => toggleExpand(item.title)}
-                  className="w-full py-2.5 bg-surface text-primary font-semibold text-xs tracking-wide hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5 mt-auto"
-                >
-                  {expandedItem === item.title ? "HIDE SPECS" : "VIEW SPECS"}
-                  <ChevronDown size={14} className={`transition-transform duration-300 ${expandedItem === item.title ? "rotate-180" : ""}`} />
-                </button>
+                  <button
+                    onClick={() => toggleExpand(item.title)}
+                    className="w-full py-2.5 bg-surface text-primary font-semibold text-xs tracking-wide hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5 mt-auto"
+                  >
+                    {expandedItem === item.title ? "HIDE SPECS" : "VIEW SPECS"}
+                    <ChevronDown size={14} className={`transition-transform duration-300 ${expandedItem === item.title ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
               </motion.div>
             ))}
           </div>

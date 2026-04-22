@@ -14,34 +14,34 @@ const stagger = {
 
 const equipmentCards = [
   {
-    name: "BharatBenz Tipper",
+    name: "Heavy-Duty Tippers",
     tag: "10 & 12 Wheel",
     description: "High-capacity tippers designed for heavy-duty transport. Available for daily and monthly rental.",
     specs: [
       { label: "Payload", value: "25–35 Tons" },
       { label: "Type", value: "Heavy-Duty" },
     ],
-    image: "/images/tipper-truck.png",
+    image: "/images/12 Wheels Tipper.jpeg",
   },
   {
     name: "Kobelco Excavators",
-    tag: "Specialty",
+    tag: "Kobelco 380",
     description: "Advanced excavators for deep excavation, trenching, and heavy earthmoving work.",
     specs: [
       { label: "Efficiency", value: "Tier-4 Engines" },
       { label: "Reach", value: "Deep Trenching" },
     ],
-    image: "/images/excavator-kobelco.png",
+    image: "/images/Kobelco 380.jpeg",
   },
   {
-    name: "Small 6-Wheel Tipper",
+    name: "6 Wheels Tipper Lorry",
     tag: "Urban Pro",
     description: "Compact tippers ideal for tight spaces and urban projects requiring precision logistics.",
     specs: [
       { label: "Capacity", value: "10–15 Tons" },
       { label: "Type", value: "Compact" },
     ],
-    image: "/images/small-tipper.png",
+    image: "/images/6 Wheels Lorry.jpeg",
   },
 ];
 
